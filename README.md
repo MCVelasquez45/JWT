@@ -1,15 +1,42 @@
-## MERN JWT Authentication (Client/Server Layout)
+# MERN JWT Authentication Lesson
 
-This repository ships with a complete JWT-authenticated MERN stack configured for Node 16. The project is split into `server/` (Express + MongoDB) and `client/` (React 18 + React Router 6).
+A teaching repo for building JWT authentication on the MERN stack. It contains the finished app, a scaffolded version for students to complete, and an instructor guide for running the session.
 
-### Quick Start
-- `cd server && npm install && npm run dev`
-- `cd client && npm install && npm start`
+## What's inside
 
-Create a `.env` in `server/` (one is provided with sample values) and ensure MongoDB is running locally before starting the server. By default the API listens on `PORT=4545`; update the React client base URL via `REACT_APP_API_BASE_URL` if you change it. Keep `CLIENT_ORIGIN` aligned with your React dev server URL (defaults to `http://localhost:3000`).
+| Path | What it is |
+| --- | --- |
+| `server/` | Finished Express + MongoDB API: registration with bcrypt hashing, JWT login, and protected routes |
+| `client/` | Finished React client that signs up, logs in, and calls the protected API |
+| `student/` | Scaffolded `server/` and `client/` for students to complete, plus `student.md`, the build-along guide |
+| `instructor.md` | Session plan, learning outcomes, and teaching notes for each milestone |
 
-### Tech Stack
-- Express 4.17.1, Mongoose 6.0.11, bcryptjs, jsonwebtoken
-- React 18.2, React Router DOM 6.4.2, Axios 1.1.2, Bootstrap 5
+## Stack
 
-See `student.md` for a detailed build-along guide and `instructor.md` for teaching notes.
+- **Server:** Node.js, Express 4, Mongoose 6, bcryptjs, jsonwebtoken
+- **Client:** React 18, React Router 6, Axios, Bootstrap 5
+
+## Run it
+
+Requires Node.js 16+ and a local MongoDB instance.
+
+```bash
+# API (listens on PORT from .env, default 4545)
+cd server
+cp .env.example .env        # then set MONGO_URI, JWT_SECRET, CLIENT_ORIGIN
+npm install
+npm run dev
+
+# Client (http://localhost:3000)
+cd ../client
+npm install
+npm start
+```
+
+If you change the API port, point the client at it with `REACT_APP_API_BASE_URL`, and keep `CLIENT_ORIGIN` in `server/.env` matched to the client's URL.
+
+To teach with it, have students work in `student/server` and `student/client` (same steps), and follow `instructor.md`.
+
+## License
+
+MIT
